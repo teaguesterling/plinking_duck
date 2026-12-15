@@ -58,6 +58,7 @@ plugins:
 
 exclude_docs: |
   briefs/
+  planning/
   superpowers/
 
 nav:
