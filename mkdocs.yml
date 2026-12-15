@@ -1,5 +1,6 @@
 site_name: PlinkingDuck
 site_description: DuckDB extension for reading PLINK 2 genomics file formats in SQL
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, "https://plinking-duck.readthedocs.io/en/latest/"]
 repo_url: https://github.com/teaguesterling/plinking_duck
 repo_name: teaguesterling/plinking_duck
 
@@ -36,6 +37,30 @@ markdown_extensions:
   - toc:
       permalink: true
 
+plugins:
+  - search
+  - llmstxt:
+      full_output: llms-full.txt
+      sections:
+        Docs:
+          - "index.md"
+          - "UPDATING.md"
+          - "common-parameters.md"
+          - "development.md"
+          - "file-formats.md"
+          - "genotype-encoding.md"
+          - "getting-started.md"
+          - "tutorial.md"
+          - "formats/*.md"
+          - "functions/*.md"
+          - "guides/*.md"
+          - "recipes/*.md"
+
+exclude_docs: |
+  briefs/
+  planning/
+  superpowers/
+
 nav:
   - Home: index.md
   - Getting Started: getting-started.md
@@ -69,4 +94,9 @@ nav:
       - File Handling: guides/file-handling.md
       - Quality Control: guides/quality-control.md
       - Optimizations: guides/optimizations.md
+      - Recipes:
+          - recipes/index.md
+          - "Read VCF genotypes into SQL": recipes/read-vcf-genotypes-into-sql.md
+          - "Compute allele frequencies and missing-call rates": recipes/compute-allele-frequencies-and-missingness.md
+          - "Run a regression for one phenotype": recipes/run-a-regression-for-one-phenotype.md
   - Development: development.md

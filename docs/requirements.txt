@@ -1,1 +1,2 @@
 mkdocs-material
+mkdocs-llmstxt==0.5.1
