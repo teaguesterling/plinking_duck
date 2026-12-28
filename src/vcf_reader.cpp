@@ -31,12 +31,14 @@ struct BufferedLineReader {
 	std::unique_ptr<char[]> buf;
 	idx_t buf_len = 0;
 	idx_t buf_pos = 0;
+	idx_t line_number = 0; // 1-based number of the line ReadLine last returned
 
 	explicit BufferedLineReader(FileHandle &handle_p) : handle(handle_p), buf(new char[VCF_READ_BUF_SIZE]) {
 	}
 
 	bool ReadLine(string &line) {
 		line.clear();
+		line_number++;
 		bool read_any = false;
 		while (true) {
 			if (buf_pos >= buf_len) {
@@ -631,7 +633,10 @@ static void VcfScan(ClientContext &context, TableFunctionInput &data_p, DataChun
 
 		size_t min_fields = 9 + sample_ct;
 		if (tab_positions.size() < min_fields) {
-			continue;
+			throw IOException(
+			    "read_plink_vcf: file '%s' line %llu has %llu tab-separated fields, expected at least %llu",
+			    bind_data.file_path, static_cast<unsigned long long>(gstate.reader->line_number),
+			    static_cast<unsigned long long>(tab_positions.size()), static_cast<unsigned long long>(min_fields));
 		}
 
 		// Region filter — uses raw line positions to avoid string allocation

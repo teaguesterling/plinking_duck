@@ -70,6 +70,7 @@ In `'columns'` mode, the `genotypes` column is replaced by one column per sample
 ## Behavior
 
 - **Multiallelic variants are skipped** — a warning reports the count at scan completion
+- **Rows with missing columns are an error** — a data row with fewer columns than the `#CHROM` header raises an error with its line number; blank lines are ignored
 - **GT must be the first FORMAT subfield** — throws an error otherwise
 - **Compressed VCF** (`.vcf.gz`, bgzf) is transparently decompressed via DuckDB VFS
 - **Projection pushdown** — genotype parsing is skipped entirely when only metadata columns are referenced
