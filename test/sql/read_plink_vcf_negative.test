@@ -58,3 +58,29 @@ statement error
 SELECT * FROM read_plink_vcf('test/data/example.vcf', genotypes := 'stats');
 ----
 not supported
+
+# ---------------------------------------------------------------------------
+# Data row with fewer columns than the header (line 8; line 7 is blank and is
+# still skipped). The row must not be dropped, whatever is projected.
+# ---------------------------------------------------------------------------
+
+statement error
+SELECT * FROM read_plink_vcf('test/data/vcf_short_row.vcf');
+----
+line 8 has 11 tab-separated fields, expected at least 13
+
+statement error
+SELECT CHROM, POS FROM read_plink_vcf('test/data/vcf_short_row.vcf');
+----
+line 8 has 11 tab-separated fields, expected at least 13
+
+statement error
+SELECT COUNT(*) FROM read_plink_vcf('test/data/vcf_short_row.vcf');
+----
+line 8 has 11 tab-separated fields, expected at least 13
+
+# CHROM and POS of a damaged row cannot be trusted, so region does not hide it
+statement error
+SELECT COUNT(*) FROM read_plink_vcf('test/data/vcf_short_row.vcf', region := '2');
+----
+line 8 has 11 tab-separated fields, expected at least 13
